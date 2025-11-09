@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShortFood</title>
+    <style>
+        /* ===== RESET ===== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            font-family: "Helvetica", Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* ===== CONTAINER PRINCIPAL ===== */
+        
+        .app-container {
+            width: 360px;
+            height: 640px;
+            background-color: #111;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #222;
+            box-shadow: 0 0 20px rgba(255, 127, 80, 0.2);
+        }
+        /* ===== CABEÇALHO ===== */
+        
+        header {
+            background-color: #111;
+            border-bottom: 1px solid #222;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header h1 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff7f50;
+            letter-spacing: 0.5px;
+        }
+        
+        header img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #ff7f50;
+        }
+        /* ===== FEED ===== */
+        
+        main {
+            flex: 1;
+            overflow-y: auto;
+            background-color: #000;
+        }
+        
+        .post {
+            background-color: #111;
+            border-bottom: 1px solid #222;
+            margin-bottom: 10px;
+            color: #f0f0f0;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+        }
+        
+        .post-header img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 1px solid #ff7f50;
+        }
+        
+        .post-header h2 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .post img.post-image {
+            width: 100%;
+            height: auto;
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+        }
+        
+        .post-actions img {
+            width: 26px;
+            height: 26px;
+            filter: invert(1);
+            opacity: 0.8;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        
+        .post-actions img:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .post-description {
+            padding: 0 14px 12px 14px;
+            font-size: 14px;
+            color: #ccc;
+        }
+        
+        .post-description strong {
+            color: #ff7f50;
+        }
+        /* ===== RODAPÉ DE NAVEGAÇÃO ===== */
+        
+        nav {
+            background-color: #111;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0;
+        }
+        
+        nav img {
+            width: 28px;
+            height: 28px;
+            filter: invert(1);
+            opacity: 0.7;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        
+        nav img:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        /* ===== SCROLLBAR ===== */
+        
+        main::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        main::-webkit-scrollbar-thumb {
+            background-color: #333;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>ShortFood 🍔</h1>
+            <img src="perfil.jpg" alt="Perfil">
+        </header>
+
+        <main>
+            <div class="post">
+                <div class="post-header">
+                    <img src="perfil1.jpg" alt="Perfil 1">
+                    <h2>@burgerlover</h2>
+                </div>
+                <img class="post-image" src="hamburguer.jpg" alt="Hambúrguer">
+                <div class="post-actions">
+                    <div>
+                        <img src="like.png" alt="Curtir">
+                        <img src="coment.png" alt="Comentar">
+                        <img src="enviar.png" alt="Enviar">
+                    </div>
+                    <img src="salvar.png" alt="Salvar">
+                </div>
+                <div class="post-description">
+                    <strong>@burgerlover</strong> Melhor hambúrguer artesanal da cidade 🍔🔥
+                </div>
+            </div>
+
+            <div class="post">
+                <div class="post-header">
+                    <img src="perfil2.jpg" alt="Perfil 2">
+                    <h2>@pizzaqueen</h2>
+                </div>
+                <img class="post-image" src="pizza.jpg" alt="Pizza">
+                <div class="post-actions">
+                    <div>
+                        <img src="like.png" alt="Curtir">
+                        <img src="coment.png" alt="Comentar">
+                        <img src="enviar.png" alt="Enviar">
+                    </div>
+                    <img src="salvar.png" alt="Salvar">
+                </div>
+                <div class="post-description">
+                    <strong>@pizzaqueen</strong> Uma fatia nunca é suficiente 🍕❤️
+                </div>
+            </div>
+        </main>
+
+        <nav>
+            <img src="home.png" alt="Home">
+            <img src="buscar.png" alt="Buscar">
+            <img src="add.png" alt="Novo post">
+            <img src="perfil.png" alt="Perfil">
+        </nav>
+    </div>
+
+</body>
+
+</html>

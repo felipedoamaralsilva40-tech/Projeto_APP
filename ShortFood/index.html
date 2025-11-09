@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Shorts - ShortFood</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .shorts-container {
+            position: relative;
+            width: 360px;
+            height: 640px;
+            background-color: #111;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .actions {
+            position: absolute;
+            right: 10px;
+            bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .actions button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .actions button:hover {
+            transform: scale(1.2);
+        }
+        
+        .info {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            color: white;
+        }
+        
+        .tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: rgba(255, 99, 71, 0.9);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            display: none;
+        }
+        
+        #caixaReceita {
+            position: absolute;
+            bottom: 100px;
+            left: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            white-space: pre-wrap;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="shorts-container">
+    
+        <div id="tagReceita" class="tag">🍽 Receita</div>
+
+        
+        <video id="videoPlayer" autoplay muted loop></video>
+
+        
+        <div id="caixaReceita"></div>
+
+        
+        <div class="actions">
+            <button title="Curtir">❤️</button>
+            <button title="Comentar">💬</button>
+            <button title="Compartilhar">🔗</button>
+        </div>
+
+        
+        <div class="info">
+            <p>@meu_canal</p>
+            <p>Assista até o final 🔥</p>
+        </div>
+    </div>
+
+    <script>
+        const videoPlayer = document.getElementById('videoPlayer');
+        const tagReceita = document.getElementById('tagReceita');
+        const caixaReceita = document.getElementById('caixaReceita');
+
+        const videosNormais = [
+            'video1.mp4',
+            'video2.mp4'
+        ];
+
+        const videosReceitas = [{
+            url: 'video2.mp4',
+            receita: '🍝 Receita: Macarrão ao molho branco\n\nIngredientes:\n- Macarrão\n- Creme de leite\n- Queijo ralado\n\nModo de preparo:\nCozinhe o macarrão, prepare o molho branco e misture tudo.'
+        }, {
+            url: 'video1.mp4',
+            receita: '🍳 Receita: Omelete simples\n\nIngredientes:\n- 2 ovos\n- Tomate\n- Sal\n\nModo de preparo:\nMisture tudo e frite.'
+        }];
+
+        let indiceVideoNormal = 0;
+        let indiceReceita = 0;
+        let receitaAtual = '';
+
+        function mostrarVideo(url) {
+            videoPlayer.src = url;
+            videoPlayer.play();
+        }
+
+        function proximaReceita() {
+            tagReceita.style.display = 'block';
+            caixaReceita.style.display = 'none';
+
+            indiceReceita = (indiceReceita + 1) % videosReceitas.length;
+            const video = videosReceitas[indiceReceita];
+            receitaAtual = video.receita;
+            mostrarVideo(video.url);
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "ArrowRight") {
+                proximaReceita();
+            }
+        });
+
+        videoPlayer.addEventListener('click', () => {
+            if (tagReceita.style.display === 'block') {
+                if (caixaReceita.style.display === 'none') {
+                    caixaReceita.textContent = receitaAtual;
+                    caixaReceita.style.display = 'block';
+                } else {
+                    caixaReceita.style.display = 'none';
+                }
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            mostrarVideo(videosNormais[indiceVideoNormal]);
+        });
+    </script>
+
+</body>
+
+</html>

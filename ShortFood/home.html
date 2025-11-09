@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShortFood</title>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica", Arial, sans-serif;
+            background-color: #fafafa;
+            color: #262626;
+            max-width: 480px;
+            margin: 0 auto;
+            border: 1px solid #dbdbdb;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== CABEÇALHO ===== */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff7f50;
+        }
+
+        header img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+        }
+
+        /* ===== FEED ===== */
+        main {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .post {
+            background-color: #fff;
+            border: 1px solid #dbdbdb;
+            margin-bottom: 12px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+        }
+
+        .post-header img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .post-header h2 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .post img.post-image {
+            width: 100%;
+            height: auto;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+        }
+
+        .post-actions img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .post-description {
+            padding: 0 12px 10px 12px;
+            font-size: 14px;
+        }
+
+        /* ===== RODAPÉ DE NAVEGAÇÃO ===== */
+        nav {
+            background-color: #fff;
+            border-top: 1px solid #dbdbdb;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 6px 0;
+        }
+
+        nav img {
+            width: 26px;
+            height: 26px;
+        }
+
+        /* ===== SCROLL PERSONALIZADO ===== */
+        main::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        main::-webkit-scrollbar-thumb {
+            background-color: #ccc;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ShortFood 🍔</h1>
+        <img src="perfil.jpg" alt="Perfil">
+    </header>
+
+    <main>
+        <div class="post">
+            <div class="post-header">
+                <img src="perfil1.jpg" alt="Perfil 1">
+                <h2>@burgerlover</h2>
+            </div>
+            <img class="post-image" src="hamburguer.jpg" alt="Hambúrguer">
+            <div class="post-actions">
+                <div>
+                    <img src="like.png" alt="Curtir">
+                    <img src="coment.png" alt="Comentar">
+                    <img src="enviar.png" alt="Enviar">
+                </div>
+                <img src="salvar.png" alt="Salvar">
+            </div>
+            <div class="post-description">
+                <strong>@burgerlover</strong> Melhor hambúrguer artesanal da cidade 🍔🔥
+            </div>
+        </div>
+
+        <div class="post">
+            <div class="post-header">
+                <img src="perfil2.jpg" alt="Perfil 2">
+                <h2>@pizzaqueen</h2>
+            </div>
+            <img class="post-image" src="pizza.jpg" alt="Pizza">
+            <div class="post-actions">
+                <div>
+                    <img src="like.png" alt="Curtir">
+                    <img src="coment.png" alt="Comentar">
+                    <img src="enviar.png" alt="Enviar">
+                </div>
+                <img src="salvar.png" alt="Salvar">
+            </div>
+            <div class="post-description">
+                <strong>@pizzaqueen</strong> Uma fatia nunca é suficiente 🍕❤️
+            </div>
+        </div>
+    </main>
+
+    <nav>
+        <img src="home.png" alt="Home">
+        <img src="buscar.png" alt="Buscar">
+        <img src="add.png" alt="Novo post">
+        <img src="perfil.png" alt="Perfil">
+    </nav>
+
+</body>
+</html>

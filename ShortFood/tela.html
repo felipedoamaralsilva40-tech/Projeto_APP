@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Login - ShortFood</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        * 
+        
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            font-family: sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+       
+    
+        .celular-container {
+        position: center;
+        width: 360px;
+        height: 640px;
+        background-color: #F0F0F0;
+        background-size: contain;
+        background-image: url('image/Sanji JollyRoger.png');
+        background-repeat: no-repeat;
+        background-position: center  center;
+       
+        background-attachment: scroll;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+        }
+       
+        
+        .fundo-texto {
+            position: absolute;
+            top: 9%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(0deg);
+            font-size: 60px;
+            font-weight: bold;
+            color: rgb(3, 3, 3);
+            user-select: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+      
+        
+        .login-box {
+            position: relatives;
+            margin-top: 20%;
+            /* z-index: 1; */
+            padding: 30px;
+            color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* height: 100%; */
+        }
+        
+        
+        .login-box h2 { 
+            color: #fff;
+            text-align: center;
+            margin-bottom: 5px;
+            font-size: 24px;   
+            font-style: normal;
+         }
+
+        .login-box input {
+            background-color:  rgb(3, 3, 3);
+            margin-top: 2%;
+            border: none;
+            border-radius: 5px;
+            padding: 12px;
+            color: white;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .login-box button {
+            padding: 12px;
+            background-color: rgb(3, 3, 3);;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .login-box button:hover {
+            background-color: #ff572dcc;
+        }
+        
+        .error {
+            color:  #ff3e0ecc;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="celular-container">
+        <div class="fundo-texto">ShortFood</div>
+
+       
+        <div class="login-box">
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+
+            <input style="color: #F0F0F0" type="text" id="usuario" placeholder="Usuário">
+            <input style="color: #F0F0F0"  type="password" id="senha" placeholder="Senha">
+            <button onclick="fazerLogin()">Entrar</button>
+            <div id="mensagemErro" class="error"></div>
+        </div>
+    </div>
+
+    <script>
+        function fazerLogin() {
+            const usuario = document.getElementById('usuario').value;
+            const senha = document.getElementById('senha').value;
+            const mensagemErro = document.getElementById('mensagemErro');
+
+            if (usuario === 'admin' && senha === '1234') {
+                window.location.href = 'player.html';
+            } else {
+                mensagemErro.textContent = 'Usuário ou senha incorretos!';
+            }
+        }
+    </script>
+
+</body>
+
+</html>

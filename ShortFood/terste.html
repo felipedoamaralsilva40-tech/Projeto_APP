@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShortFood - Shorts</title>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* ===== CONTAINER PRINCIPAL ===== */
+        .shorts-container {
+            position: relative;
+            width: 360px;
+            height: 640px;
+            background-color: #111;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 127, 80, 0.3);
+        }
+
+        /* ===== VÍDEO ===== */
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== AÇÕES (LATERAIS) ===== */
+        .actions {
+            position: absolute;
+            right: 15px;
+            bottom: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .actions button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .actions button:hover {
+            transform: scale(1.2);
+        }
+
+        /* ===== INFORMAÇÕES INFERIORES ===== */
+        .info {
+            position: absolute;
+            bottom: 20px;
+            left: 15px;
+            color: white;
+            z-index: 10;
+        }
+
+        .info h2 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #ff7f50;
+        }
+
+        .info p {
+            font-size: 14px;
+        }
+
+        /* ===== TAG DE RECEITA ===== */
+        .tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(255, 127, 80, 0.9);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            z-index: 10;
+            display: none;
+        }
+
+        /* ===== CAIXA DE RECEITA ===== */
+        #caixaReceita {
+            position: absolute;
+            bottom: 120px;
+            left: 15px;
+            right: 15px;
+            background-color: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.4;
+            z-index: 15;
+        }
+
+        /* ===== BARRA DE NAVEGAÇÃO ===== */
+        nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(17, 17, 17, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0;
+            z-index: 20;
+        }
+
+        nav img {
+            width: 28px;
+            height: 28px;
+            filter: invert(1);
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        nav img:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="shorts-container">
+        <div id="tagReceita" class="tag">🍔 Receita</div>
+
+        <video id="videoPlayer" autoplay muted loop></video>
+
+        <div id="caixaReceita"></div>
+
+        <div class="actions">
+            <button title="Curtir">❤️</button>
+            <button title="Comentar">💬</button>
+            <button title="Compartilhar">🔗</button>
+        </div>
+
+        <div class="info">
+            <h2>@shortfood</h2>
+            <p>Assista e aprenda receitas incríveis! 🔥</p>
+        </div>
+
+        <nav>
+            <img src="home.png" alt="Home">
+            <img src="buscar.png" alt="Buscar">
+            <img src="add.png" alt="Novo">
+            <img src="perfil.png" alt="Perfil">
+        </nav>
+    </div>
+
+    <script>
+        const videoPlayer = document.getElementById('videoPlayer');
+        const tagReceita = document.getElementById('tagReceita');
+        const caixaReceita = document.getElementById('caixaReceita');
+
+        // Lista de vídeos comuns e receitas
+        const videosNormais = [
+            'short1.mp4',
+            'short2.mp4'
+        ];
+
+        const videosReceitas = [
+            {
+                url: 'short1.mp4',
+                receita: '🍔 Receita: Hambúrguer artesanal\n\nIngredientes:\n- Pão de brioche\n- Carne 180g\n- Queijo cheddar\n- Molho especial\n\nModo de preparo:\nGrelhe a carne, monte o lanche e sirva quente!'
+            },
+            {
+                url: 'short2.mp4',
+                receita: '🍟 Receita: Batata frita crocante\n\nIngredientes:\n- Batatas\n- Óleo\n- Sal\n\nModo de preparo:\nCorte as batatas, frite até dourar e tempere com sal a gosto.'
+            }
+        ];
+
+        let indiceReceita = 0;
+        let receitaAtual = '';
+
+        function mostrarVideo(url) {
+            videoPlayer.src = url;
+            videoPlayer.play();
+        }
+
+        function proximaReceita() {
+            tagReceita.style.display = 'block';
+            caixaReceita.style.display = 'none';
+
+            indiceReceita = (indiceReceita + 1) % videosReceitas.length;
+            const video = videosReceitas[indiceReceita];
+            receitaAtual = video.receita;
+            mostrarVideo(video.url);
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "ArrowRight") {
+                proximaReceita();
+            }
+        });
+
+        videoPlayer.addEventListener('click', () => {
+            if (tagReceita.style.display === 'block') {
+                if (caixaReceita.style.display === 'none') {
+                    caixaReceita.textContent = receitaAtual;
+                    caixaReceita.style.display = 'block';
+                } else {
+                    caixaReceita.style.display = 'none';
+                }
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            mostrarVideo(videosNormais[0]);
+        });
+    </script>
+
+</body>
+</html>
